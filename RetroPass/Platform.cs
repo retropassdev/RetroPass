@@ -22,6 +22,7 @@ namespace RetroPass
             armsx,
 			panda,
             supermodel,
+			rpcs3,
         }
 		public string Name { get; set; }
 		public string SourceName { get; set; }
@@ -48,6 +49,11 @@ namespace RetroPass
 				)
 			{
 				EmulatorType = EEmulatorType.xbsx2;
+			}
+			// Before the others: "edge" and friends can be part of a longer path to rpcs3.exe.
+			else if (string.IsNullOrEmpty(emulatorPath) == false && emulatorPath.Contains("rpcs3", System.StringComparison.CurrentCultureIgnoreCase))
+			{
+				EmulatorType = EEmulatorType.rpcs3;
 			}
 			else if (string.IsNullOrEmpty(emulatorPath) == false && emulatorPath.Contains("retrix", System.StringComparison.CurrentCultureIgnoreCase))
 			{

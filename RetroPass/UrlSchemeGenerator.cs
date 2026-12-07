@@ -57,6 +57,9 @@ namespace RetroPass
                 case Platform.EEmulatorType.supermodel:
                     url = GetUrlSupermodel(game);
                     break;
+                case Platform.EEmulatorType.rpcs3:
+                    url = GetUrlRpcs3(game);
+                    break;
                 default:
 					break;
 			}
@@ -167,6 +170,16 @@ namespace RetroPass
         private static string GetUrlSupermodel(Game game)
         {
             string args = "cmd=" + "supermodel.exe";
+            args += " \"" + Uri.EscapeDataString(game.ApplicationPathFull) + "\"";
+            args += "&launchOnExit=" + "retropass:";
+            return game.GamePlatform.EmulatorType.ToString() + ":?" + args;
+        }
+
+        // RPCS3 for Xbox (rpcs3-xbox with launch links): the game is an .iso, or a game folder's
+        // EBOOT.BIN or PARAM.SFO (a file: StartContent opens it before launching).
+        private static string GetUrlRpcs3(Game game)
+        {
+            string args = "cmd=" + "rpcs3.exe";
             args += " \"" + Uri.EscapeDataString(game.ApplicationPathFull) + "\"";
             args += "&launchOnExit=" + "retropass:";
             return game.GamePlatform.EmulatorType.ToString() + ":?" + args;
